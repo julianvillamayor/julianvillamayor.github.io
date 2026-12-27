@@ -95,10 +95,12 @@ Put downloadable files in `assets/teaching/<slug>/`.
 
 ## Local preview
 
-Requires Ruby (≥ 3.1), Bundler and ImageMagick:
+Requires Ruby (≥ 3.1), Bundler, ImageMagick and Node.js (the JS minifier, jekyll-terser, needs a
+JavaScript runtime; without it every site script is silently dropped from the build — no inline math,
+dark mode, search or widgets):
 
 ```bash
-sudo apt install ruby-full build-essential zlib1g-dev imagemagick
+sudo apt install ruby-full build-essential zlib1g-dev imagemagick nodejs
 bundle config set --local path vendor/bundle
 bundle install
 bundle exec jekyll serve --livereload   # http://localhost:4000 and http://localhost:4000/en/
