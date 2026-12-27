@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign strings = site.data[site.active_lang].strings.teaching %}
+{% assign course = site.courses | where: 'layout', 'course' | where: 'course_id', page.course | first %}
+{% assign lessons = site.courses | where: 'course', page.course | sort: 'order' %}
+
+{% for l in lessons %}
+  {% if l.url == page.url %}
+    {% assign i = forloop.index0 %}
+    {% assign prev_i = i | minus: 1 %}
+    {% assign next_i = i | plus: 1 %}
+    {% if prev_i >= 0 %}{% assign prev_lesson = lessons[prev_i] %}{% endif %}
+    {% assign next_lesson = lessons[next_i] %}
+  {% endif %}
+{% endfor %}
+
+<div class="post">
+  <header class="post-header">
+    {% if course %}
+      <p class="course-meta">
+        <a href="{{ course.url | relative_url }}"><i class="fa-solid fa-arrow-left fa-sm"></i> {{ course.title }}</a>
+        &nbsp;&middot;&nbsp; {{ strings.lesson }} {{ page.order }}
+      </p>
+    {% endif %}
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+
+  <article class="post-content">
+    {{ content }}
+
+    {% include materials.liquid materials=page.materials %}
+  </article>
+
+  {% if page.related_publications %}
+    <h2>{{ site.data[site.active_lang].strings.references }}</h2>
+    <div class="publications">
+      {% bibliography --cited_in_order %}
+    </div>
+  {% endif %}
+
+  <nav class="lesson-nav" aria-label="{{ strings.lessons }}">
+    {% if prev_lesson %}
+      <a class="prev" href="{{ prev_lesson.url | relative_url }}">&larr; {{ prev_lesson.title }}</a>
+    {% endif %}
+    {% if next_lesson %}
+      <a class="next" href="{{ next_lesson.url | relative_url }}">{{ next_lesson.title }} &rarr;</a>
+    {% endif %}
+  </nav>
+</div>

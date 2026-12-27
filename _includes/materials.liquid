@@ -1,0 +1,23 @@
+{% comment %}
+  Renders a list of downloadable materials from front matter:
+    materials:
+      - name: Slides
+        file: /assets/teaching/<course>/slides.pdf   # or an external https:// link
+        icon: fa-file-pdf                             # optional Font Awesome icon (default fa-file-arrow-down)
+{% endcomment %}
+{% if include.materials and include.materials.size > 0 %}
+  <h2>{{ site.data[site.active_lang].strings.teaching.materials }}</h2>
+  <ul class="materials">
+    {% for m in include.materials %}
+      {% if m.file contains '://' %}
+        {% assign href = m.file %}
+      {% else %}
+        {% assign href = m.file | relative_url %}
+      {% endif %}
+      <li>
+        <i class="fa-solid {{ m.icon | default: 'fa-file-arrow-down' }}"></i>
+        <a href="{{ href }}" {% unless m.file contains '://' %}download{% endunless %}>{{ m.name }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

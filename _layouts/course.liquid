@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign strings = site.data[site.active_lang].strings.teaching %}
+{% assign lessons = site.courses | where: 'course', page.course_id | sort: 'order' %}
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+    <p class="course-meta">
+      {% if page.institution %}<i class="fa-solid fa-building-columns fa-sm"></i> {{ page.institution }}{% endif %}
+      {% if page.term %}&nbsp;&middot;&nbsp; <i class="fa-solid fa-calendar fa-sm"></i> {{ page.term }}{% endif %}
+      {% if page.role %}&nbsp;&middot;&nbsp; <i class="fa-solid fa-chalkboard-user fa-sm"></i> {{ page.role }}{% endif %}
+    </p>
+  </header>
+
+  <article>
+    {{ content }}
+
+    {% include materials.liquid materials=page.materials %}
+
+    <h2>{{ strings.lessons }}</h2>
+    {% if lessons.size > 0 %}
+      <ol class="lesson-list">
+        {% for lesson in lessons %}
+          <li>
+            <span class="lesson-number">{{ lesson.order }}.</span>
+            <a href="{{ lesson.url | relative_url }}">{{ lesson.title }}</a>
+            {% if lesson.description %}<div class="item-meta">{{ lesson.description }}</div>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>{{ strings.no_lessons }}</p>
+    {% endif %}
+  </article>
+</div>

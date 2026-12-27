@@ -1,0 +1,37 @@
+# English CV. Section types: map, time_table, nested_list, list.
+- title: General Information
+  type: map
+  contents:
+    - name: Name
+      value: Julián Villamayor
+    - name: Languages
+      value: Spanish (native), English
+
+- title: Education
+  type: time_table
+  contents:
+    - title: PhD in (edit me)
+      institution: University (edit me)
+      year: 2023 – present
+      description:
+        - "Thesis topic: (edit me)."
+    - title: BSc / Licentiate in (edit me)
+      institution: University (edit me)
+      year: 2017 – 2022
+
+- title: Teaching
+  type: time_table
+  contents:
+    - title: Teaching assistant — Probability and Statistics
+      institution: School (edit me)
+      year: 2024 – present
+
+- title: Skills
+  type: nested_list
+  contents:
+    - title: Programming
+      items:
+        - Python, (edit me)
+    - title: Tools
+      items:
+        - LaTeX, Git

@@ -1,0 +1,37 @@
+# CV en español. Tipos de sección: map, time_table, nested_list, list.
+- title: Información general
+  type: map
+  contents:
+    - name: Nombre
+      value: Julián Villamayor
+    - name: Idiomas
+      value: Español (nativo), Inglés
+
+- title: Formación
+  type: time_table
+  contents:
+    - title: Doctorado en (completar)
+      institution: Universidad (completar)
+      year: 2023 – actualidad
+      description:
+        - "Tema de tesis: (completar)."
+    - title: Licenciatura / Grado en (completar)
+      institution: Universidad (completar)
+      year: 2017 – 2022
+
+- title: Docencia
+  type: time_table
+  contents:
+    - title: Docente auxiliar — Probabilidad y Estadística
+      institution: Facultad (completar)
+      year: 2024 – actualidad
+
+- title: Habilidades
+  type: nested_list
+  contents:
+    - title: Programación
+      items:
+        - Python, (completar)
+    - title: Herramientas
+      items:
+        - LaTeX, Git

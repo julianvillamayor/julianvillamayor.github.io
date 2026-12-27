@@ -1,0 +1,9 @@
+{%- comment -%}
+  Mounts a custom interactive widget.
+  Usage (also add `widgets: [name]` to the page front matter):
+    include widget.liquid name="function-plotter" config='{"expr": "a*Math.sin(b*x)"}' caption="..."  (wrapped in Liquid tag braces)
+  The script assets/js/widgets/<name>.js finds every <div data-widget="<name>"> and mounts into it.
+  `config` is a JSON string the widget reads from data-config.
+{%- endcomment -%}
+{%- capture widget_config -%}{% if include.config %} data-config='{{ include.config }}'{% endif %}{%- endcapture -%}
+<figure class="widget-figure"><div class="widget" data-widget="{{ include.name }}" data-lang="{{ site.active_lang }}"{{ widget_config }}><noscript>{{ site.data[site.active_lang].strings.widgets.noscript }}</noscript></div>{% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}</figure>

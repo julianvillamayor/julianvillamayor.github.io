@@ -1,0 +1,15 @@
+assets/libs/
+.bundle
+.DS_store
+Gemfile.lock
+.idea
+.jekyll-cache
+.jekyll-metadata
+node_modules/
+.ruby-version
+.sass-cache
+_site
+.tweet-cache
+vendor
+vendor/
+.venv
